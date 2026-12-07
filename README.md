@@ -12,9 +12,18 @@ Add a screenshot or paste a real output from your tested notebook here. Keep the
 
 ## ⚙️ How it works
 
-Question → Python selects and checks the relevant records → Python calculates the result → Qwen explains the retrieved facts.
+```mermaid
+flowchart TD
+    A["Your question"] -->|"is interpreted by"| B["Python rules and Qwen routing"]
+    B -->|"select a supported request"| C["Python validates the request"]
+    D["Milling dataset"] -->|"provides records and signals"| E["Python retrieves and calculates"]
+    C -->|"requests data"| E
+    E -->|"displays facts"| F["Verified data"]
+    E -->|"provides facts"| G["Qwen3 explanation"]
+    G -->|"displayed separately"| H["Generated explanation"]
+```
 
-The notebook keeps the verified data separate from the generated explanation, which can still contain errors.
+This shows the main supported data-query path. Some requests are refused or answered directly by Python, including the last-run comparison. Documentation questions use curated README notes instead of the data lookup. Check the generated explanation against the verified data.
 
 ## 🧩 What you can explore
 
