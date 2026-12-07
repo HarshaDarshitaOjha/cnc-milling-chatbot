@@ -4,39 +4,39 @@
 
 Ask questions about historical milling experiments in Google Colab. Python retrieves experiment records and calculates results; Qwen3 helps explain them in natural language.
 
-## Example
+## 💬 Example
 
 Ask: “Show details for case 3 run 1.”
 
 Add a screenshot or paste a real output from your tested notebook here. Keep the Python-verified data visible alongside the model's explanation.
 
-## How it works
+## ⚙️ How it works
 
 Question → Python selects and checks the relevant records → Python calculates the result → Qwen explains the retrieved facts.
 
 The notebook keeps the verified data separate from the generated explanation, which can still contain errors.
 
-## What you can explore
+## 🧩 What you can explore
 
 - Cutting conditions and recorded wear for a case or run.
 - Summary statistics for a named sensor in a run.
 - Supported comparisons between two runs and one specific last-run wear comparison across cases.
 - Basic questions about wear and sensor fields documented in the dataset README.
 
-## Run in Colab
+## 🚀 Run in Colab
 
 1. Open the notebook using the **Open in Colab** button above.
 2. Choose a runtime and run the setup cells. The CPU model can require several GB of memory and may be slow.
 3. Upload `mill.zip` when prompted by Cell 3. Download it from the [NASA Milling Wear dataset page](https://data.nasa.gov/dataset/milling-wear) if it is not included in this repository.
 4. Follow the notebook instructions to load Qwen and start the conversational chat.
 
-## Dataset
+## 📊 Dataset
 
 The Milling Wear dataset is published by NASA's Prognostics Center of Excellence and was provided by UC Berkeley's BEST Lab. It contains historical experimental runs, sensor signals and measured flank wear. Some wear measurements are missing.
 
 Source: https://data.nasa.gov/dataset/milling-wear
 
-## Current status and limits
+## ⚠️ Current status and limits
 
 This is a prototype for exploring historical records, not a live machine monitor or a wear prediction system. It handles a limited set of question formats, and its generated explanations must be checked against the displayed data.
 
