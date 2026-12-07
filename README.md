@@ -1,5 +1,7 @@
 # CNC Milling Chatbot
 
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/16oFF8nFs49veaphhw1nq5MJ75EC2y5sN?usp=sharing)
+
 Ask questions about historical milling experiments in Google Colab. Python retrieves experiment records and calculates results; Qwen3 helps explain them in natural language.
 
 ## Example
@@ -23,7 +25,7 @@ The notebook keeps the verified data separate from the generated explanation, wh
 
 ## Run in Colab
 
-1. Open `cnc_milling_chatbot.ipynb` in Google Colab.
+1. Open the notebook using the **Open in Colab** button above.
 2. Choose a runtime and run the setup cells. The CPU model can require several GB of memory and may be slow.
 3. Upload `mill.zip` when prompted by Cell 3. Download it from the [NASA Milling Wear dataset page](https://data.nasa.gov/dataset/milling-wear) if it is not included in this repository.
 4. Follow the notebook instructions to load Qwen and start the conversational chat.
