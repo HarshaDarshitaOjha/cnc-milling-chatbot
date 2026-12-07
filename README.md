@@ -14,13 +14,25 @@ Add a screenshot or paste a real output from your tested notebook here. Keep the
 
 ```mermaid
 flowchart TD
-    A["Your question"] -->|"is interpreted by"| B["Python rules and Qwen routing"]
-    B -->|"select a supported request"| C["Python validates the request"]
-    D["Milling dataset"] -->|"provides records and signals"| E["Python retrieves and calculates"]
-    C -->|"requests data"| E
-    E -->|"displays facts"| F["Verified data"]
-    E -->|"provides facts"| G["Qwen3 explanation"]
-    G -->|"displayed separately"| H["Generated explanation"]
+    A(["YOUR QUESTION"]) -->|"interpreted by"| B("ROUTE THE REQUEST<br/>Python rules · Qwen for some questions")
+    B -->|"selects a supported request"| C("VALIDATE & RETRIEVE<br/>Python checks the request")
+    D[("MILLING DATASET<br/>mill.mat")] -->|"supplies records and signals"| C
+    C -->|"retrieves matching data"| E("CALCULATE FACTS<br/>Python")
+    E -->|"shows results"| F(["VERIFIED DATA<br/>Displayed directly"])
+    E -->|"provides facts"| G("QWEN3<br/>Generates an explanation")
+    G -->|"displays separately"| H(["MODEL EXPLANATION<br/>Check against the data"])
+
+    classDef question fill:#dbeafe,stroke:#2563eb,color:#172554,stroke-width:2px;
+    classDef process fill:#e0e7ff,stroke:#6366f1,color:#1e1b4b,stroke-width:2px;
+    classDef source fill:#fef3c7,stroke:#d97706,color:#451a03,stroke-width:2px;
+    classDef verified fill:#ccfbf1,stroke:#0d9488,color:#042f2e,stroke-width:2px;
+    classDef model fill:#f3e8ff,stroke:#9333ea,color:#3b0764,stroke-width:2px;
+    class A question;
+    class B,C,E process;
+    class D source;
+    class F verified;
+    class G,H model;
+    linkStyle default stroke:#94a3b8,stroke-width:2px;
 ```
 
 This shows the main supported data-query path. Some requests are refused or answered directly by Python, including the last-run comparison. Documentation questions use curated README notes instead of the data lookup. Check the generated explanation against the verified data.
