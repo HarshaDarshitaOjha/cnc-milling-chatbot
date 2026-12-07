@@ -8,7 +8,9 @@ Ask questions about historical milling experiments in Google Colab. Python retri
 
 Ask: “Show details for case 3 run 1.”
 
-Add a screenshot or paste a real output from your tested notebook here. Keep the Python-verified data visible alongside the model's explanation.
+<img width="1737" height="762" alt="image" src="https://github.com/user-attachments/assets/5e194136-be3a-426e-a00f-cf9f177181c1" />
+<img width="1740" height="370" alt="image" src="https://github.com/user-attachments/assets/6c58be74-66a7-4100-8332-6540fd7053ad" />
+
 
 ## ⚙️ How it works
 
