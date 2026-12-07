@@ -14,7 +14,27 @@ Ask: “Show details for case 3 run 1.”
 
 ## ⚙️ How it works
 
-![How the CNC milling chatbot works](flochart.svg)
+```mermaid
+flowchart TD
+    A("Your question") -->|"is interpreted by"| B("Request routing<br/>Python rules · Qwen for some questions")
+    B -->|"selects a request"| C("Python validates<br/>and retrieves data")
+    D[("Milling dataset<br/>mill.mat")] -->|"supplies records"| C
+    C -->|"calculates"| E("Python results")
+    E -->|"displayed as"| F("Verified data")
+    E -->|"provides facts to"| G("Qwen3 explanation")
+    G -->|"shown separately"| H("Generated explanation<br/>Check against the data")
+
+    classDef slate fill:#435d72,stroke:#a9c8d5,color:#ffffff,stroke-width:1px;
+    classDef navy fill:#123e5e,stroke:#89bdc8,color:#ffffff,stroke-width:1px;
+    classDef teal fill:#127a79,stroke:#9de1d5,color:#ffffff,stroke-width:1px;
+    classDef coral fill:#ae5e59,stroke:#f2b9ad,color:#ffffff,stroke-width:1px;
+    class A,B slate;
+    class C,E navy;
+    class D,G teal;
+    class F teal;
+    class H coral;
+    linkStyle default stroke:#92aebc,stroke-width:1.5px;
+```
 
 This shows the main supported data-query path. Some requests are refused or answered directly by Python, including the last-run comparison. Documentation questions use curated README notes instead of the data lookup. Check the generated explanation against the verified data.
 
